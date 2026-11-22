@@ -24,9 +24,9 @@ final class ContentViewModel: ObservableObject {
         let day = calendar.component(.day, from: targetDate)
         
         do {
-            let response = try await network.request(body: FactRequest(month: month, day: day))
+            let response = try await network.fetchWikiEvents(month: month, day: day)
             
-            events = (response.events ?? []).sorted {
+            events = response.sorted {
                 Int($1.year ?? "") ?? 0 < Int($0.year ?? "") ?? 0
             }
             
