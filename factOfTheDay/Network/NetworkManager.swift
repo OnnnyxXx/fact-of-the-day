@@ -39,7 +39,6 @@ final class NetworkManager {
         }
         
         let wikiResponse = try JSONDecoder().decode(WikiOnThisDayResponse.self, from: data)
-        
         let mappedEvents = (wikiResponse.events ?? []).map { wikiEvent in
             FactEvent(
                 year: wikiEvent.year.map { String($0) },
