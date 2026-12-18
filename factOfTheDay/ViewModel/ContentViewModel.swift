@@ -31,7 +31,7 @@ final class ContentViewModel: ObservableObject {
             }
             
             if events.isEmpty {
-                errorText = "No facts found for this date."
+                errorText = String(localized:"Нет фактов на этот день!")
             }
         } catch {
             errorText = "Error: \(error.localizedDescription)"
