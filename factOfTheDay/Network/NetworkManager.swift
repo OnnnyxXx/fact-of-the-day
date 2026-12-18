@@ -42,9 +42,9 @@ final class NetworkManager {
         
         let mappedEvents = (wikiResponse.events ?? []).map { wikiEvent in
             FactEvent(
-                year: wikiEvent.year.map { String($0) }, // Int -> String
-                description: wikiEvent.text,              // text -> description
-                wikipedia: nil                            // У Вики ссылки приходят иначе, пока оставим nil
+                year: wikiEvent.year.map { String($0) },
+                description: wikiEvent.text,
+                wikipedia: nil                          
             )
         }
         

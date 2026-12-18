@@ -11,7 +11,7 @@ extension Date{
     func dateToString() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "dd MMM"
-        formatter.locale = .init(identifier: "EN_en")
+        formatter.locale = .init(identifier: "Ru_ru")
         return formatter.string(from: self)
     }
 }

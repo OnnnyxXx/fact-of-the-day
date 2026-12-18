@@ -20,9 +20,9 @@ struct ContentView: View {
             
             VStack(spacing: 24) {
                 
-                Picker("Mode", selection: $vm.isToday) {
-                    Text("Today").tag(true)
-                    Text("Select Date").tag(false)
+                Picker("Мод", selection: $vm.isToday) {
+                    Text("Сегодня").tag(true)
+                    Text("Выбрать дату").tag(false)
                 }
                 .pickerStyle(.segmented)
                 .padding(4)
@@ -33,7 +33,7 @@ struct ContentView: View {
                     if vm.isToday {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("TODAY IS")
+                                Text("Сегодня")
                                     .font(.system(size: 12, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color(hex: "AD57CE"))
                                     .kerning(2)
@@ -48,13 +48,13 @@ struct ContentView: View {
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("SELECTED DATE")
+                            Text("Выбрать дату")
                                 .font(.system(size: 12, weight: .bold, design: .rounded))
                                 .foregroundStyle(Color(hex: "AD57CE"))
                                 .kerning(2)
                             
                             DatePicker(
-                                "Pick Date",
+                                "Быбрать дату",
                                 selection: $vm.selectedDate,
                                 displayedComponents: .date
                             )
@@ -80,7 +80,7 @@ struct ContentView: View {
                     if vm.isLoading {
                         VStack(spacing: 16) {
                             ProgressView().tint(Color(hex: "7753F3")).scaleEffect(1.5)
-                            Text("Searching history...")
+                            Text("Поиск фактов...")
                                 .font(.system(size: 14, design: .rounded))
                                 .foregroundStyle(.gray)
                         }
@@ -100,7 +100,7 @@ struct ContentView: View {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 40))
                                 .foregroundStyle(Color(hex: "AD57CE").opacity(0.5))
-                            Text("Tap the button below\nto discover historical facts")
+                            Text("Нажмите на кнопку и узнайте факты этого дня в разные года.")
                                 .foregroundStyle(.gray)
                                 .multilineTextAlignment(.center)
                                 .font(.system(size: 16, design: .rounded))
@@ -126,7 +126,7 @@ struct ContentView: View {
                     Task { await vm.generate() }
                 } label: {
                     HStack(spacing: 12) {
-                        Text("Learn a Fact")
+                        Text("Получить факты")
                             .font(.system(size: 18, weight: .bold, design: .rounded))
                         Image(systemName: "wand.and.stars")
                             .font(.system(size: 18, weight: .semibold))
